@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+        <input type="number" name="num1" id="num1">
+        <input type="number" name="num2" id="num2">
+        <button type="submit"> Plus(+) </button>
+    </form>
+
+    <script>
+       let num1_box = document.getElementById("num1")
+       let num2_box = document.getElementById("num2")
+       let form = document.querySelector("form")
+
+       form.addEventListener("submit", (e)=>{
+        e.preventDefault()
+        let num1 = +num1_box.value 
+        let num2 = +num2_box.value
+
+        let url = `http://localhost:5001/sum?num1=${num1}&num2=${num2}`
+        
+         
+        fetch(url,{
+            method: "POST", 
+
+        
+            headers: {
+                "Content-Type": "application/json",
+            }
+            
+        })
+        .then(res => res.json())
+        .then(data => console.log(data))
+        .catch(err => console.log(err))
+       })
+
+
+
+
+    </script>
+    
+</body>
+</html>
